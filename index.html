@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رسايل العملاء</title>
+<meta name="description" content="متابعة رسايل العملاء على واتساب: قايمة عملاء، قوالب رسايل، وحالة كل عميل. البيانات على الجهاز بس.">
+<meta name="theme-color" content="#2f6f5e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="رسايل العملاء">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./icon-192.png" sizes="192x192">
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#242a27; --muted:#6f7773; --line:#e5e3dc;
+  --accent:#2f6f5e; --accent-soft:#e6efe9;
+  --blue:#3a6b96; --blue-soft:#e7eef5;
+  --red:#a9463c; --red-soft:#f8eae7;
+  --gray-soft:#ecebe5;
+  --amber:#8a6118; --amber-soft:#fbf1dd;
+  --r:14px; --r-sm:10px;
+  --shadow:0 1px 2px rgba(30,40,35,.06), 0 8px 24px rgba(30,40,35,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Kufi Arabic",sans-serif;
+  font-size:16px; line-height:1.55;
+  -webkit-tap-highlight-color:transparent;
+  overscroll-behavior-y:contain;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom));
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+h1,h2,h3,p{margin:0}
+.hidden{display:none !important}
+
+/* ---------- header ---------- */
+.top{
+  position:sticky; top:0; z-index:20;
+  background:rgba(246,245,241,.94);
+  backdrop-filter:saturate(140%) blur(8px);
+  border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.brand{display:flex; align-items:center; gap:9px}
+.brand-mark{
+  width:32px;height:32px;border-radius:10px;background:var(--accent);color:#fff;
+  display:grid;place-items:center;font-size:17px;flex:0 0 auto;
+}
+.brand h1{font-size:17px;font-weight:700;letter-spacing:-.2px}
+.brand small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.2}
+.today-chip{
+  font-size:12.5px;font-weight:600;color:var(--accent);
+  background:var(--accent-soft); border-radius:999px; padding:5px 10px; white-space:nowrap;
+}
+
+/* ---------- layout ---------- */
+main{padding:14px 16px 8px; max-width:640px; margin:0 auto}
+.section-title{font-size:13px;font-weight:700;color:var(--muted);margin:18px 2px 8px;letter-spacing:.2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* counter */
+.counter{padding:14px 14px 12px}
+.counter-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.counter-big{font-size:18px;font-weight:700;letter-spacing:-.2px;white-space:nowrap}
+.counter-big span{color:var(--accent)}
+.counter-sub{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.bar{height:6px;border-radius:999px;background:var(--gray-soft);margin-top:10px;overflow:hidden}
+.bar > i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .25s ease}
+.bar.over > i{background:var(--amber)}
+.warn{
+  margin-top:10px;font-size:13px;line-height:1.5;
+  background:var(--amber-soft); color:var(--amber);
+  border-radius:var(--r-sm); padding:9px 11px;
+}
+
+/* search + filters */
+.search-wrap{position:relative;margin-top:12px}
+.search-wrap input{
+  width:100%; padding:11px 40px 11px 12px; border-radius:var(--r-sm);
+  border:1px solid var(--line); background:var(--card); outline:none;
+}
+.search-wrap input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.search-wrap .ico{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  white-space:nowrap;font-size:13.5px;font-weight:600;color:var(--muted);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;
+}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip .n{font-weight:700;opacity:.75;font-size:12px;margin-inline-start:5px}
+.sort-row{display:flex;align-items:center;gap:8px;margin:10px 2px 2px}
+.sort-row label{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.sort-row select{
+  flex:1;font-size:13.5px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);
+}
+
+/* customer list */
+.list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.cust{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:start;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:11px 12px;box-shadow:var(--shadow);
+}
+.cust:active{transform:scale(.995);background:#fbfaf7}
+.avatar{
+  width:40px;height:40px;border-radius:12px;flex:0 0 auto;
+  display:grid;place-items:center;font-weight:700;font-size:16px;
+  background:var(--accent-soft);color:var(--accent);
+}
+.cust-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.cust-name{font-weight:600;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cust-sub{font-size:12.5px;color:var(--muted);direction:ltr;text-align:start;unicode-bidi:plaintext}
+.cust-meta{font-size:11.5px;color:var(--muted);margin-top:2px}
+.pill{
+  font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 9px;white-space:nowrap;flex:0 0 auto;
+}
+.st-new{background:var(--gray-soft);color:#5f6763}
+.st-sent{background:var(--accent-soft);color:var(--accent)}
+.st-replied{background:var(--blue-soft);color:var(--blue)}
+.st-refused{background:var(--red-soft);color:var(--red)}
+.empty{
+  text-align:center;color:var(--muted);font-size:14px;line-height:1.7;
+  padding:34px 20px;border:1px dashed var(--line);border-radius:var(--r);background:#fbfaf7;
+}
+
+/* tabs */
+.tabs{
+  position:fixed;inset-inline:0;bottom:0;z-index:25;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.tab{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:9px 2px 8px;font-size:11px;font-weight:600;color:var(--muted);
+}
+.tab .g{font-size:17px;line-height:1}
+.tab[aria-current="page"]{color:var(--accent)}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:12px 16px;border-radius:12px;font-weight:700;font-size:15px;
+  background:var(--accent);color:#fff;width:100%;
+}
+.btn:active{filter:brightness(.95)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.soft{background:var(--accent-soft);color:var(--accent)}
+.btn.danger{background:var(--red-soft);color:var(--red)}
+.btn.sm{padding:9px 13px;font-size:13.5px;width:auto;border-radius:10px}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px}
+.row > *{flex:1}
+
+/* ---------- sheet (customer / template editor) ---------- */
+.sheet-wrap{
+  position:fixed;inset:0;z-index:40;background:rgba(24,30,27,.42);
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.sheet{
+  width:100%;max-width:640px;background:var(--bg);
+  border-radius:18px 18px 0 0;max-height:94vh;display:flex;flex-direction:column;
+  animation:up .22s ease;
+}
+@keyframes up{from{transform:translateY(14px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-head{
+  display:flex;align-items:center;gap:10px;padding:12px 14px;
+  border-bottom:1px solid var(--line);background:var(--card);border-radius:18px 18px 0 0;
+}
+.sheet-head .ttl{font-weight:700;font-size:16px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet-body{padding:14px 16px calc(18px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
+.icon-btn{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--gray-soft);color:var(--muted);font-size:15px;flex:0 0 auto;
+}
+
+/* forms */
+.field{margin-bottom:13px}
+.field > label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:0 2px 5px}
+.inp, textarea.inp, select.inp{
+  width:100%;padding:11px 12px;border-radius:var(--r-sm);
+  border:1px solid var(--line);background:var(--card);outline:none;
+}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+textarea.inp{resize:vertical;min-height:96px;line-height:1.6}
+.hint{font-size:11.5px;color:var(--muted);margin:6px 2px 0;line-height:1.5}
+.mono{direction:ltr;text-align:start;unicode-bidi:plaintext}
+.count{font-size:11.5px;color:var(--muted);text-align:end;margin-top:4px}
+
+/* status segmented */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.seg button{
+  padding:10px 8px;border-radius:var(--r-sm);border:1px solid var(--line);
+  background:var(--card);font-size:13.5px;font-weight:600;color:var(--muted);
+}
+.seg button[aria-pressed="true"]{font-weight:700;border-color:transparent}
+.seg button[data-s="new"][aria-pressed="true"]{background:var(--gray-soft);color:#4f5754}
+.seg button[data-s="sent"][aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.seg button[data-s="replied"][aria-pressed="true"]{background:var(--blue-soft);color:var(--blue)}
+.seg button[data-s="refused"][aria-pressed="true"]{background:var(--red-soft);color:var(--red)}
+
+.sheet-cta{
+  position:sticky;bottom:-1px;z-index:2;padding:10px 0 8px;
+  background:linear-gradient(to top, var(--bg) 72%, rgba(246,245,241,0));
+}
+/* ask bar */
+.askbar{
+  position:fixed;inset-inline:0;bottom:calc(74px + env(safe-area-inset-bottom));z-index:50;
+  margin:0 auto;max-width:600px;padding:0 12px;
+}
+.askbar-inner{
+  background:#243029;color:#fff;border-radius:14px;padding:11px 13px;
+  display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(20,30,25,.28);
+}
+.askbar-txt{flex:1;font-size:13.5px;line-height:1.45}
+.askbar-txt b{font-weight:700}
+.askbar button{border-radius:9px;padding:8px 12px;font-size:13px;font-weight:700}
+.ask-yes{background:#fff;color:#243029}
+.ask-no{background:rgba(255,255,255,.14);color:#fff}
+
+/* templates */
+.tpl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;box-shadow:var(--shadow)}
+.tpl h3{font-size:14.5px;font-weight:700;margin-bottom:4px}
+.tpl p{font-size:13px;color:var(--muted);line-height:1.6;white-space:pre-wrap;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tpl-actions{display:flex;gap:8px;margin-top:10px}
+.tpl-actions .btn{flex:0 0 auto}
+
+/* import */
+.drop{
+  display:block;text-align:center;padding:26px 16px;border:1.5px dashed #cfd4cc;
+  border-radius:var(--r);background:#fbfaf7;
+}
+.drop .big{font-size:26px;margin-bottom:6px}
+.drop b{display:block;font-size:15px;margin-bottom:3px}
+.drop span{font-size:12.5px;color:var(--muted)}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.result{font-size:13.5px;line-height:1.7;margin-top:10px;padding:11px 12px;border-radius:var(--r-sm);background:var(--accent-soft);color:#245a4b}
+.result.err{background:var(--red-soft);color:var(--red)}
+
+/* misc */
+.note-card{padding:13px 14px;font-size:13px;color:var(--muted);line-height:1.7}
+.note-card b{color:var(--ink)}
+.toast{
+  position:fixed;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;
+  display:flex;justify-content:center;pointer-events:none;
+}
+.toast div{
+  background:#243029;color:#fff;font-size:13px;font-weight:600;
+  padding:9px 15px;border-radius:999px;box-shadow:0 8px 24px rgba(20,30,25,.3);
+  animation:up .18s ease;
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="brand-mark">✆</span>
+    <div>
+      <h1>رسايل العملاء</h1>
+      <small>متابعة مين بعتله ومين لأ</small>
+    </div>
+  </div>
+  <span class="today-chip" id="topChip">0 النهاردة</span>
+</header>
+
+<main id="app"></main>
+
+<nav class="tabs" id="tabs">
+  <button class="tab" data-view="list" aria-current="page"><span class="g">☰</span>العملاء</button>
+  <button class="tab" data-view="templates"><span class="g">✎</span>القوالب</button>
+  <button class="tab" data-view="import"><span class="g">↓</span>استيراد</button>
+  <button class="tab" data-view="backup"><span class="g">⇅</span>نسخة احتياطية</button>
+</nav>
+
+<div class="askbar hidden" id="askBar">
+  <div class="askbar-inner">
+    <div class="askbar-txt" id="askTxt"></div>
+    <button class="ask-yes" id="askYes">اتبعت</button>
+    <button class="ask-no" id="askNo">لسه</button>
+  </div>
+</div>
+
+<div id="sheetRoot"></div>
+<div id="toastRoot"></div>
+
+<script>
+"use strict";
+/* =========================================================
+   متتبع رسايل العملاء — تطبيق صفحة واحدة
+   كل البيانات بتتخزن على الجهاز (localStorage). مفيش سيرفر
+   ومفيش أي طلب شبكة غير روابط wa.me اللي بيفتحها المستخدم بنفسه.
+   ========================================================= */
+
+var KEY = "amt.v1";
+var PENDING_KEY = "amt.pending";
+var DAILY_CAP = 25;
+
+var STATUS = {
+  new:     { label: "لم يُرسل", cls: "st-new" },
+  sent:    { label: "اتبعت",   cls: "st-sent" },
+  replied: { label: "رد",      cls: "st-replied" },
+  refused: { label: "مش عايز", cls: "st-refused" }
+};
+var STATUS_ORDER = ["new", "sent", "replied", "refused"];
+
+var DEFAULT_TEMPLATES = [
+  { title: "تعريف سريع", body: "أهلاً {{الاسم}}\nحبيت أعرّفك إننا بنجهز طلبات جديدة الأسبوع ده، ولو حابب أعرفك التفاصيل قولّي وأنا أبعتلك." },
+  { title: "متابعة بعد كلام قديم", body: "مساء الخير {{الاسم}}،\nكنت كلّمتك قبل كده بخصوص طلبك، حبيت أطمن لو لسه محتاج حاجة أو في أي سؤال أقدر أساعدك فيه." },
+  { title: "عرض محدود", body: "{{الاسم}}، صباح الخير\nعندنا كمية محدودة من اللي سألت عليه، ولو تحب أحجزلك منها قبل ما تخلص قولّي." },
+  { title: "شكر بعد الشراء", body: "شكراً {{الاسم}} على تعاملك معانا\nلو أي حاجة في الطلب مش عاجبك أو محتاج مساعدة، كلّمني على نفس الرقم ده." },
+  { title: "استفسار", body: "أهلاً {{الاسم}}،\nحبيت أسألك لو التجربة كانت كويسة معانا، وأي ملاحظة تقولها بتساعدنا نتحسن." }
+];
+
+var state = {
+  view: "list",
+  q: "",
+  filter: "all",
+  sort: "smart",
+  db: null
+};
+
+/* ---------------- storage ---------------- */
+function loadDB() {
+  var raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) { raw = null; }
+  var db = null;
+  if (raw) {
+    try { db = JSON.parse(raw); } catch (e) { db = null; }
+  }
+  if (!db || typeof db !== "object") db = {};
+  if (!Array.isArray(db.contacts)) db.contacts = [];
+  if (!Array.isArray(db.templates) || !db.templates.length) {
+    db.templates = DEFAULT_TEMPLATES.map(function (t, i) {
+      return { id: uid("t"), title: t.title, body: t.body, order: i };
+    });
+  }
+  if (!Array.isArray(db.sends)) db.sends = [];
+  db.v = 1;
+  return db;
+}
+var saveTimer = null;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function () {
+    try { localStorage.setItem(KEY, JSON.stringify(state.db)); } catch (e) { toast("مساحة التخزين اتملّت"); }
+  }, 60);
+}
+function uid(p) {
+  var s = (p || "x") + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  return s;
+}
+
+/* ---------------- helpers ---------------- */
+function $(sel, root) { return (root || document).querySelector(sel); }
+function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function toast(msg) {
+  var root = $("#toastRoot");
+  root.innerHTML = '<div class="toast"><div>' + esc(msg) + "</div></div>";
+  setTimeout(function () { root.innerHTML = ""; }, 2200);
+}
+function todayKey(d) {
+  d = d || new Date();
+  return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+}
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+/* أرقام عربية/فارسية -> إنجليزي */
+function toLatinDigits(s) {
+  return String(s)
+    .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+    .replace(/[\u06f0-\u06f9]/g, function (d) { return String(d.charCodeAt(0) - 0x06f0); });
+}
+
+/* تنظيف الرقم لصيغة دولية بدون + */
+function normalizePhone(raw) {
+  if (raw == null) return null;
+  var s = toLatinDigits(String(raw)).trim();
+  if (!s) return null;
+  var digits = s.replace(/[^\d]/g, "");
+  if (!digits) return null;
+  if (digits.indexOf("00") === 0) digits = digits.slice(2);
+  /* مصري: 010/011/012/015 + 8  => 20 + 1x + 8 */
+  if (/^01[0125]\d{8}$/.test(digits)) digits = "20" + digits.slice(1);
+  /* مصري بدون الصفر: 1x + 8 */
+  else if (/^1[0125]\d{8}$/.test(digits)) digits = "20" + digits;
+  /* أرضي مصري 0 + 8/9 */
+  else if (/^0\d{8,9}$/.test(digits)) digits = "20" + digits.slice(1);
+  if (!/^\d{8,15}$/.test(digits)) return null;
+  if (digits.length === 10 && digits.indexOf("20") !== 0) return null;
+  return digits;
+}
+function isEgypt(digits) { return /^20\d{10}$/.test(digits); }
+function formatPhone(digits) {
+  if (!digits) return "";
+  if (isEgypt(digits)) {
+    var d = digits.slice(2);
+    return "+20 " + d.slice(0, 2) + " " + d.slice(2, 6) + " " + d.slice(6);
+  }
+  return "+" + digits;
+}
+function waLink(digits, text) {
+  return "https://wa.me/" + digits + "?text=" + encodeURIComponent(text || "");
+}
+
+/* ---------------- VCF ---------------- */
+function decodeQP(s) {
+  return s.replace(/=\r?\n/g, "")
+    .replace(/=([0-9A-Fa-f]{2})/g, function (_, h) { return String.fromCharCode(parseInt(h, 16)); });
+}
+function utf8FromBinary(str) {
+  try {
+    var bytes = new Uint8Array(str.length);
+    for (var i = 0; i < str.length; i++) bytes[i] = str.charCodeAt(i) & 0xff;
+    return new TextDecoder("utf-8").decode(bytes);
+  } catch (e) { return str; }
+}
+function unescapeVcard(v) {
+  return v.replace(/\\n/gi, "\n").replace(/\\,/g, ",").replace(/\\;/g, ";").replace(/\\\\/g, "\\").trim();
+}
+function splitProp(line) {
+  var inQ = false, idx = -1;
+  for (var i = 0; i < line.length; i++) {
+    var c = line[i];
+    if (c === '"') inQ = !inQ;
+    else if (c === ":" && !inQ) { idx = i; break; }
+  }
+  if (idx < 0) return null;
+  return { head: line.slice(0, idx), value: line.slice(idx + 1) };
+}
+function parseVcf(text) {
+  var norm = String(text).replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  var raw = norm.split("\n");
+  var lines = [];
+  for (var i = 0; i < raw.length; i++) {
+    var ln = raw[i];
+    if (/^[ \t]/.test(ln) && lines.length) lines[lines.length - 1] += ln.slice(1);
+    else lines.push(ln);
+  }
+  var cards = [], cur = null;
+  for (var j = 0; j < lines.length; j++) {
+    var line = lines[j];
+    var up = line.trim().toUpperCase();
+    if (up === "BEGIN:VCARD") { cur = { fn: "", n: "", tels: [] }; continue; }
+    if (up === "END:VCARD") { if (cur) cards.push(cur); cur = null; continue; }
+    if (!cur || !line.trim()) continue;
+    var p = splitProp(line);
+    if (!p) continue;
+    var name = p.head.split(";")[0].toUpperCase();
+    var val = p.value;
+    if (/ENCODING=QUOTED-PRINTABLE/i.test(p.head)) {
+      val = decodeQP(val);
+      if (/CHARSET=(UTF-8|utf-8)/.test(p.head) && /[\u00c0-\u00ff]/.test(val)) val = utf8FromBinary(val);
+    }
+    if (name === "FN") {
+      if (!cur.fn) cur.fn = unescapeVcard(val);
+    } else if (name === "N") {
+      if (!cur.n) {
+        var parts = val.split(";").map(function (x) { return unescapeVcard(x); }).filter(Boolean);
+        cur.n = parts.reverse().join(" ").trim();
+      }
+    } else if (name === "TEL") {
+      var tel = val.split(";")[0];
+      cur.tels.push(unescapeVcard(tel));
+    }
+  }
+  var out = [];
+  for (var k = 0; k < cards.length; k++) {
+    var c = cards[k];
+    var phone = null;
+    for (var t = 0; t < c.tels.length; t++) {
+      var np = normalizePhone(c.tels[t]);
+      if (np) { phone = np; break; }
+    }
+    out.push({ name: (c.fn || c.n || "").trim(), phone: phone });
+  }
+  return out;
+}
+
+/* دمج قايمة جهات في قاعدة البيانات: بيرجّع {added, dup, skipped} */
+function mergeContacts(rows) {
+  var byPhone = {};
+  state.db.contacts.forEach(function (c) { byPhone[c.phone] = c; });
+  var added = 0, dup = 0, skipped = 0;
+  rows.forEach(function (r) {
+    if (!r.phone) { skipped++; return; }
+    if (byPhone[r.phone]) {
+      dup++;
+      if (r.name && !byPhone[r.phone].name) byPhone[r.phone].name = r.name;
+      return;
+    }
+    var c = {
+      id: uid("c"),
+      name: (r.name || "").slice(0, 60) || "بدون اسم",
+      phone: r.phone,
+      status: "new",
+      lastSent: null,
+      note: "",
+      createdAt: new Date().toISOString()
+    };
+    state.db.contacts.push(c);
+    byPhone[r.phone] = c;
+    added++;
+  });
+  save();
+  return { added: added, dup: dup, skipped: skipped };
+}
+
+/* ---------------- عدّاد اليوم ---------------- */
+function todaySends() {
+  var k = todayKey();
+  return state.db.sends.filter(function (s) { return todayKey(new Date(s.ts)) === k; }).length;
+}
+function logSend(cid) {
+  state.db.sends.push({ ts: new Date().toISOString(), cid: cid });
+  if (state.db.sends.length > 3000) state.db.sends = state.db.sends.slice(-3000);
+}
+function last7() {
+  var out = 0, now = Date.now();
+  state.db.sends.forEach(function (s) {
+    if (now - new Date(s.ts).getTime() < 7 * 864e5) out++;
+  });
+  return out;
+}
+function updateTopChip() {
+  $("#topChip").textContent = todaySends() + " النهاردة";
+}
+
+/* ---------------- عرض القايمة ---------------- */
+function statusRank(c) { return c.status === "new" ? 0 : 1; }
+
+function visibleContacts() {
+  var q = state.q.trim().toLowerCase();
+  var qDigits = toLatinDigits(q).replace(/\D/g, "");
+  var rows = state.db.contacts.filter(function (c) {
+    if (state.filter !== "all" && c.status !== state.filter) return false;
+    if (!q) return true;
+    if ((c.name || "").toLowerCase().indexOf(q) > -1) return true;
+    if (qDigits && c.phone.indexOf(qDigits) > -1) return true;
+    return false;
+  });
+  var by = {
+    smart: function (a, b) {
+      var r = statusRank(a) - statusRank(b);
+      if (r) return r;
+      var an = a.lastSent ? new Date(a.lastSent).getTime() : 0;
+      var bn = b.lastSent ? new Date(b.lastSent).getTime() : 0;
+      if (an !== bn) return an - bn;
+      return (a.name || "").localeCompare(b.name || "", "ar");
+    },
+    name_asc: function (a, b) { return (a.name || "").localeCompare(b.name || "", "ar"); },
+    name_desc: function (a, b) { return (b.name || "").localeCompare(a.name || "", "ar"); },
+    recent: function (a, b) {
+      return (b.lastSent ? new Date(b.lastSent).getTime() : 0) - (a.lastSent ? new Date(a.lastSent).getTime() : 0);
+    },
+    oldest: function (a, b) {
+      return (a.lastSent ? new Date(a.lastSent).getTime() : 0) - (b.lastSent ? new Date(b.lastSent).getTime() : 0);
+    }
+  };
+  return rows.sort(by[state.sort] || by.smart);
+}
+
+function whenLabel(iso) {
+  if (!iso) return "";
+  var d = new Date(iso), now = new Date();
+  var diff = Math.floor((new Date(todayKey(now)).getTime() - new Date(todayKey(d)).getTime()) / 864e5);
+  if (diff <= 0) return "النهاردة";
+  if (diff === 1) return "امبارح";
+  if (diff < 7) return "من " + diff + " أيام";
+  try {
+    return new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "long" }).format(d);
+  } catch (e) { return d.toLocaleDateString(); }
+}
+
+function counterHTML() {
+  var n = todaySends(), left = Math.max(0, DAILY_CAP - n);
+  var pct = Math.min(100, Math.round((n / DAILY_CAP) * 100));
+  var over = n >= DAILY_CAP;
+  var h = '<div class="card counter">' +
+    '<div class="counter-row">' +
+      '<div class="counter-big">بعتت النهاردة <span>' + n + "</span> · فاضل " + left + "</div>" +
+      '<div class="counter-sub">آخر ٧ أيام: ' + last7() + "</div>" +
+    "</div>" +
+    '<div class="bar' + (over ? " over" : "") + '"><i style="width:' + pct + '%"></i></div>';
+  if (over) {
+    h += '<div class="warn">عدّيت ' + DAILY_CAP + " رسالة النهاردة. واتساب بيعتبر الرسايل الكتير المتشابهة سبام — نوّع نص الرسالة، وبعّد شوية قبل ما تكمّل.</div>";
+  }
+  return h + "</div>";
+}
+
+function chipsHTML() {
+  var counts = { all: state.db.contacts.length };
+  STATUS_ORDER.forEach(function (s) { counts[s] = 0; });
+  state.db.contacts.forEach(function (c) { counts[c.status] = (counts[c.status] || 0) + 1; });
+  var items = [["all", "الكل"]].concat(STATUS_ORDER.map(function (s) { return [s, STATUS[s].label]; }));
+  return items.map(function (it) {
+    return '<button class="chip" data-filter="' + it[0] + '" aria-pressed="' + (state.filter === it[0]) + '">' +
+      it[1] + '<span class="n">' + (counts[it[0]] || 0) + "</span></button>";
+  }).join("");
+}
+
+function listHTML() {
+  var rows = visibleContacts();
+  if (!rows.length) {
+    var hasAny = state.db.contacts.length > 0;
+    return '<div class="empty">' + (hasAny
+      ? "مفيش نتايج للفلتر أو البحث ده."
+      : "لسه مفيش عملاء.<br>افتح «استيراد» وارفع ملف جهات الاتصال (.vcf) من تليفونك، أو ضيف رقم يدوي.") + "</div>";
+  }
+  return rows.map(function (c) {
+    var st = STATUS[c.status] || STATUS.new;
+    var initial = (c.name || "؟").trim().charAt(0);
+    return '<button class="cust" data-open="' + c.id + '">' +
+      '<span class="avatar">' + esc(initial) + "</span>" +
+      '<span class="cust-main">' +
+        '<span class="cust-name">' + esc(c.name || "بدون اسم") + "</span>" +
+        '<span class="cust-sub">' + esc(formatPhone(c.phone)) + "</span>" +
+        (c.lastSent ? '<span class="cust-meta">آخر إرسال: ' + esc(whenLabel(c.lastSent)) + "</span>" : "") +
+      "</span>" +
+      '<span class="pill ' + st.cls + '">' + st.label + "</span>" +
+    "</button>";
+  }).join("");
+}
+
+function renderList() {
+  var v = $("#app");
+  v.innerHTML = counterHTML() +
+    '<div class="search-wrap"><input id="q" type="search" inputmode="search" placeholder="ابحث بالاسم أو الرقم" value="' + esc(state.q) + '" autocomplete="off"><span class="ico">⌕</span></div>' +
+    '<div class="chips" id="chips">' + chipsHTML() + "</div>" +
+    '<div class="sort-row"><label for="sort">ترتيب</label><select id="sort">' +
+      '<option value="smart"' + (state.sort === "smart" ? " selected" : "") + ">اللي لسه ما اتبعتلوش الأول</option>" +
+      '<option value="name_asc"' + (state.sort === "name_asc" ? " selected" : "") + ">الاسم (أ - ي)</option>" +
+      '<option value="name_desc"' + (state.sort === "name_desc" ? " selected" : "") + ">الاسم (ي - أ)</option>" +
+      '<option value="recent"' + (state.sort === "recent" ? " selected" : "") + ">آخر إرسال (الأحدث)</option>" +
+      '<option value="oldest"' + (state.sort === "oldest" ? " selected" : "") + ">آخر إرسال (الأقدم)</option>" +
+    "</select></div>" +
+    '<div class="list" id="custList">' + listHTML() + "</div>";
+
+  var q = $("#q");
+  q.addEventListener("input", function () {
+    state.q = q.value;
+    $("#custList").innerHTML = listHTML();
+  });
+  $("#sort").addEventListener("change", function (e) {
+    state.sort = e.target.value;
+    $("#custList").innerHTML = listHTML();
+  });
+  $("#chips").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    state.filter = b.getAttribute("data-filter");
+    $("#chips").innerHTML = chipsHTML();
+    $("#custList").innerHTML = listHTML();
+  });
+  $("#custList").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-open]");
+    if (b) openCustomer(b.getAttribute("data-open"));
+  });
+}
+
+/* ---------------- القوالب ---------------- */
+function renderTemplates() {
+  var list = state.db.templates.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+  var v = $("#app");
+  v.innerHTML =
+    '<div class="section-title">قوالب الرسايل</div>' +
+    '<div class="note-card card">اكتب قوالب مختلفة، واستخدم <b>{{الاسم}}</b> في أي مكان وعند فتح العميل بيتحوّل لاسمه. نوّع الرسايل بين العملاء عشان واتساب ما يعتبرها سبام.</div>' +
+    '<div style="margin:12px 0 4px"><button class="btn" id="newTpl">+ قالب جديد</button></div>' +
+    '<div class="list" id="tplList">' + (list.length ? list.map(function (t) {
+      return '<div class="tpl" data-tpl="' + t.id + '">' +
+        "<h3>" + esc(t.title || "بدون عنوان") + "</h3>" +
+        "<p>" + esc(t.body || "") + "</p>" +
+        '<div class="tpl-actions"><button class="btn ghost sm" data-edit="' + t.id + '">تعديل</button>' +
+        '<button class="btn danger sm" data-del="' + t.id + '">حذف</button></div>' +
+      "</div>";
+    }).join("") : '<div class="empty">مفيش قوالب. ضيف أول قالب.</div>') + "</div>";
+
+  $("#newTpl").addEventListener("click", function () { openTemplate(null); });
+  $("#tplList").addEventListener("click", function (e) {
+    var ed = e.target.closest("[data-edit]"), del = e.target.closest("[data-del]");
+    if (ed) openTemplate(ed.getAttribute("data-edit"));
+    if (del) {
+      var id = del.getAttribute("data-del");
+      if (confirm("تحذف القالب ده؟")) {
+        state.db.templates = state.db.templates.filter(function (t) { return t.id !== id; });
+        save(); renderTemplates(); toast("اتحذف");
+      }
+    }
+  });
+}
+
+/* ---------------- استيراد ---------------- */
+function renderImport() {
+  var v = $("#app");
+  v.innerHTML =
+    '<div class="section-title">استيراد جهات الاتصال</div>' +
+    '<label class="drop" id="drop">' +
+      '<input type="file" id="vcf" accept=".vcf,text/vcard,text/x-vcard" multiple hidden>' +
+      '<div class="big">↓</div>' +
+      "<b>اختار ملف .vcf</b>" +
+      "<span>تقدر تختار أكتر من ملف في نفس الوقت — من تصدير جهات الاتصال في أندرويد</span>" +
+    "</label>" +
+    '<div id="importResult"></div>' +
+    '<div class="section-title">إضافة يدوية</div>' +
+    '<form class="card" id="manualForm" style="padding:13px 14px">' +
+      '<div class="field"><label for="mName">الاسم</label><input class="inp" id="mName" autocomplete="off" placeholder="اسم العميل"></div>' +
+      '<div class="field" style="margin-bottom:0"><label for="mPhone">الرقم</label><input class="inp mono" id="mPhone" inputmode="tel" autocomplete="off" placeholder="01xxxxxxxxx"></div>' +
+      '<div style="margin-top:12px"><button class="btn" type="submit">أضف الرقم</button></div>' +
+    "</form>" +
+    '<div class="note-card card" style="margin-top:14px">' +
+      "<b>بيتحصل إيه في الاستيراد:</b> بنقرا الاسم وأول رقم في كل جهة اتصال، بننضّف الأرقام المصرية لصيغة دولية (+20)، بنشيل التكرار بنفس الرقم، وأي جهة من غير رقم صالح بتتخطى. البيانات بتتخزن على الجهاز ده بس." +
+    "</div>";
+
+  var input = $("#vcf"), drop = $("#drop"), out = $("#importResult");
+  input.addEventListener("change", function () { handleFiles(Array.prototype.slice.call(input.files), out); });
+  ["dragenter", "dragover"].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function (e) {
+    var files = Array.prototype.slice.call(e.dataTransfer.files);
+    handleFiles(files, out);
+  });
+
+  $("#manualForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("#mName").value.trim();
+    var phone = normalizePhone($("#mPhone").value);
+    if (!phone) { out.className = "result err"; out.textContent = "الرقم مش صالح. اكتبه زي 01012345678 أو +201012345678."; return; }
+    var res = mergeContacts([{ name: name, phone: phone }]);
+    out.className = "result";
+    out.textContent = res.added ? "تم إضافة " + (name || formatPhone(phone)) + "." : "الرقم ده موجود بالفعل في القايمة.";
+    $("#mName").value = ""; $("#mPhone").value = "";
+    updateTopChip();
+  });
+}
+
+function handleFiles(files, out) {
+  var vcf = files.filter(function (f) { return /\.vcf$/i.test(f.name) || /vcard/i.test(f.type); });
+  if (!vcf.length) {
+    out.className = "result err";
+    out.textContent = "الملف لازم يكون بصيغة .vcf (تصدير جهات الاتصال من أندرويد).";
+    return;
+  }
+  var all = [], done = 0;
+  out.className = "result";
+  out.textContent = "بيقرا " + vcf.length + " ملف…";
+  vcf.forEach(function (f) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      try { all = all.concat(parseVcf(fr.result)); } catch (e) { /* ملف تالف */ }
+      if (++done === vcf.length) {
+        var res = mergeContacts(all);
+        out.className = "result";
+        out.innerHTML = "تم إضافة <b>" + res.added + "</b> عميل · مكرر: " + res.dup + " · من غير رقم صالح: " + res.skipped +
+          '<div style="margin-top:8px"><button class="btn sm ghost" id="goList" style="background:#fff">روح للقايمة</button></div>';
+        var g = $("#goList");
+        if (g) g.addEventListener("click", function () { go("list"); });
+        updateTopChip();
+      }
+    };
+    fr.onerror = function () { if (++done === vcf.length) { out.className = "result err"; out.textContent = "مش قادر يقرا الملف."; } };
+    fr.readAsText(f, "utf-8");
+  });
+}
+
+/* ---------------- نسخة احتياطية ---------------- */
+function renderBackup() {
+  var v = $("#app");
+  var n = state.db.contacts.length, t = state.db.templates.length;
+  v.innerHTML =
+    '<div class="section-title">نسخة احتياطية</div>' +
+    '<div class="note-card card">عندك <b>' + n + "</b> عميل و<b>" + t + "</b> قالب. النسخة الاحتياطية يدوية — نزّل ملف JSON واحفظه في مكان آمن، وارجع ارفعه لو غيّرت تليفون أو مسحت بيانات المتصفح.</div>" +
+    '<div style="margin-top:12px"><button class="btn" id="exportBtn">تصدير ملف JSON</button></div>' +
+    '<label class="btn ghost" style="margin-top:8px" for="importJson">استيراد ملف JSON</label>' +
+    '<input type="file" id="importJson" accept=".json,application/json" hidden>' +
+    '<div id="backupMsg"></div>' +
+    '<div class="section-title">البيانات</div>' +
+    '<div class="note-card card">كل حاجة محفوظة على الجهاز ده بس (localStorage). مفيش سيرفر، مفيش تسجيل دخول، ومفيش أي طلب شبكة غير رابط واتساب اللي بيفتحه المستخدم بنفسه.</div>' +
+    '<div style="margin-top:12px"><button class="btn danger" id="wipeBtn">امسح كل البيانات</button></div>' +
+    '<div class="note-card card" style="margin-top:14px">للإضافة على الشاشة الرئيسية: من قايمة المتصفح اختار <b>«إضافة إلى الشاشة الرئيسية»</b>. بعد أول فتحة، الصفحة بتشتغل أوفلاين.</div>';
+
+  $("#exportBtn").addEventListener("click", function () {
+    var data = {
+      app: "asil-msg-tracker", v: 1, exportedAt: new Date().toISOString(),
+      contacts: state.db.contacts, templates: state.db.templates, sends: state.db.sends
+    };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "customer-messages-backup-" + todayKey() + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    toast("اتنزّل ملف النسخة الاحتياطية");
+  });
+
+  $("#importJson").addEventListener("change", function (e) {
+    var f = e.target.files[0];
+    if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      var msg = $("#backupMsg");
+      var data;
+      try { data = JSON.parse(fr.result); } catch (err) { msg.className = "result err"; msg.textContent = "الملف مش JSON صالح."; return; }
+      if (!data || !Array.isArray(data.contacts)) { msg.className = "result err"; msg.textContent = "الملف مش نسخة احتياطية من التطبيق ده."; return; }
+      var res = mergeContacts(data.contacts.map(function (c) { return { name: c.name, phone: normalizePhone(c.phone), status: c.status, lastSent: c.lastSent, note: c.note }; }));
+      (data.templates || []).forEach(function (t) {
+        var dup = state.db.templates.some(function (x) { return x.title === t.title && x.body === t.body; });
+        if (!dup && t.title) state.db.templates.push({ id: uid("t"), title: t.title, body: t.body, order: state.db.templates.length });
+      });
+      save();
+      msg.className = "result";
+      msg.textContent = "اتضاف " + res.added + " عميل · مكرر: " + res.dup + " · متخطي: " + res.skipped;
+      updateTopChip();
+    };
+    fr.readAsText(f, "utf-8");
+  });
+
+  $("#wipeBtn").addEventListener("click", function () {
+    if (!confirm("هتمسح كل العملاء والقوالب من الجهاز ده. متأكد؟")) return;
+    if (!confirm("آخر تأكيد: مفيش رجوع بعد المسح إلا لو عندك نسخة JSON.")) return;
+    state.db = { v: 1, contacts: [], templates: DEFAULT_TEMPLATES.map(function (t, i) { return { id: uid("t"), title: t.title, body: t.body, order: i }; }), sends: [] };
+    save();
+    renderBackup(); updateTopChip(); toast("اتمسح");
+  });
+}
+
+/* ---------------- شيت العميل ---------------- */
+var openId = null;
+
+function renderSheet(html) {
+  $("#sheetRoot").innerHTML = '<div class="sheet-wrap" id="sheetWrap"><div class="sheet">' + html + "</div></div>";
+  $("#sheetWrap").addEventListener("click", function (e) { if (e.target.id === "sheetWrap") closeSheet(); });
+}
+function closeSheet() { $("#sheetRoot").innerHTML = ""; openId = null; renderCurrent(); }
+
+function customerSheetHTML(c) {
+  var seg = STATUS_ORDER.map(function (s) {
+    return '<button type="button" data-s="' + s + '" aria-pressed="' + (c.status === s) + '">' + STATUS[s].label + "</button>";
+  }).join("");
+  var tpls = state.db.templates.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+  var opts = '<option value="">اختار قالب…</option>' + tpls.map(function (t) {
+    return '<option value="' + t.id + '">' + esc(t.title || "بدون عنوان") + "</option>";
+  }).join("");
+  return '<div class="sheet-head">' +
+      '<button class="icon-btn" id="closeSheet" aria-label="إغلاق">✕</button>' +
+      '<div class="ttl">' + esc(c.name || "بدون اسم") + "</div>" +
+      '<a class="btn sm soft" href="tel:+' + esc(c.phone) + '">اتصال</a>' +
+    "</div>" +
+    '<div class="sheet-body">' +
+      '<div class="field"><label for="cName">الاسم</label><input class="inp" id="cName" value="' + esc(c.name) + '" autocomplete="off"></div>' +
+      '<div class="field"><label for="cPhone">الرقم</label><input class="inp mono" id="cPhone" value="' + esc(formatPhone(c.phone)) + '" inputmode="tel" autocomplete="off">' +
+        '<div class="hint" id="phoneHint">' + (c.lastSent ? "آخر إرسال: " + esc(whenLabel(c.lastSent)) : "لسه ما اتبعتلوش رسالة") + "</div></div>" +
+      '<div class="field"><label>الحالة</label><div class="seg" id="seg">' + seg + "</div></div>" +
+      '<div class="field"><label for="cNote">ملاحظة قصيرة (اختياري)</label><input class="inp" id="cNote" maxlength="140" value="' + esc(c.note || "") + '" placeholder="مثال: عايز اللون الأسود"></div>' +
+      '<div class="field"><label for="tplSel">قالب الرسالة</label><select class="inp" id="tplSel">' + opts + "</select>" +
+        '<div class="hint">اختار قالب يتعبأ بالرسالة، وتقدر تعدّل النص قبل الإرسال.</div></div>' +
+      '<div class="field"><label for="msg">نص الرسالة</label>' +
+        '<textarea class="inp" id="msg" placeholder="اكتب الرسالة أو اختار قالب فوق…"></textarea>' +
+        '<div class="count" id="msgCount">0 حرف</div></div>' +
+      '<div class="sheet-cta"><button class="btn" id="sendBtn">افتح واتساب وابعت</button></div>' +
+      '<div class="row" style="margin-top:4px">' +
+        '<button class="btn ghost sm" id="copyBtn" style="flex:1">انسخ النص</button>' +
+        '<button class="btn ghost sm" id="chatBtn" style="flex:1">افتح المحادثة بس</button>' +
+      "</div>" +
+      '<div style="margin-top:18px"><button class="btn danger sm" id="delCust" style="width:100%">حذف العميل</button></div>' +
+    "</div>";
+}
+
+function openCustomer(id) {
+  var c = state.db.contacts.filter(function (x) { return x.id === id; })[0];
+  if (!c) return;
+  openId = id;
+  renderSheet(customerSheetHTML(c));
+
+  $("#closeSheet").addEventListener("click", closeSheet);
+
+  var nameI = $("#cName"), phoneI = $("#cPhone"), noteI = $("#cNote"), msg = $("#msg"), sel = $("#tplSel");
+
+  nameI.addEventListener("input", function () {
+    c.name = nameI.value.slice(0, 60);
+    $(".ttl").textContent = c.name || "بدون اسم";
+    save();
+  });
+  phoneI.addEventListener("change", function () {
+    var np = normalizePhone(phoneI.value);
+    if (!np) { toast("الرقم مش صالح"); phoneI.value = formatPhone(c.phone); return; }
+    var other = state.db.contacts.some(function (x) { return x.phone === np && x.id !== c.id; });
+    if (other) { toast("الرقم ده موجود لعميل تاني"); phoneI.value = formatPhone(c.phone); return; }
+    c.phone = np; phoneI.value = formatPhone(np); save();
+  });
+  noteI.addEventListener("input", function () { c.note = noteI.value.slice(0, 140); save(); });
+
+  $("#seg").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-s]");
+    if (!b) return;
+    setStatus(c, b.getAttribute("data-s"));
+    $$("#seg button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+  });
+
+  function updateCount() { $("#msgCount").textContent = msg.value.length + " حرف"; }
+  msg.addEventListener("input", updateCount);
+
+  sel.addEventListener("change", function () {
+    var t = state.db.templates.filter(function (x) { return x.id === sel.value; })[0];
+    if (!t) return;
+    msg.value = t.body.replace(/\{\{\s*الاسم\s*\}\}/g, c.name || "");
+    updateCount();
+    msg.focus();
+  });
+
+  $("#sendBtn").addEventListener("click", function () { doSend(c, msg.value); });
+  $("#copyBtn").addEventListener("click", function () {
+    if (!msg.value.trim()) { toast("مفيش نص"); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg.value).then(function () { toast("اتنسخ"); }, function () { toast("مش قادر ينسخ"); });
+    } else { msg.select(); document.execCommand("copy"); toast("اتنسخ"); }
+  });
+  $("#chatBtn").addEventListener("click", function () {
+    window.open("https://wa.me/" + c.phone, "_blank");
+  });
+  $("#delCust").addEventListener("click", function () {
+    if (!confirm("تحذف " + (c.name || "العميل") + " من القايمة؟")) return;
+    state.db.contacts = state.db.contacts.filter(function (x) { return x.id !== c.id; });
+    save(); closeSheet(); toast("اتحذف");
+  });
+}
+
+function setStatus(c, st) {
+  if (!STATUS[st]) return;
+  var prev = c.status;
+  c.status = st;
+  if (st === "sent" && prev !== "sent") {
+    c.lastSent = new Date().toISOString();
+    logSend(c.id);
+  }
+  save(); updateTopChip();
+}
+
+/* ---------------- محرر القالب ---------------- */
+function openTemplate(id) {
+  var t = id ? state.db.templates.filter(function (x) { return x.id === id; })[0] : null;
+  var isNew = !t;
+  if (isNew) t = { id: uid("t"), title: "", body: "" };
+  renderSheet('<div class="sheet-head">' +
+      '<button class="icon-btn" id="closeSheet" aria-label="إغلاق">✕</button>' +
+      '<div class="ttl">' + (isNew ? "قالب جديد" : "تعديل القالب") + "</div>" +
+    "</div>" +
+    '<div class="sheet-body">' +
+      '<div class="field"><label for="tTitle">اسم القالب</label><input class="inp" id="tTitle" value="' + esc(t.title) + '" placeholder="مثال: متابعة طلب"></div>' +
+      '<div class="field"><label for="tBody">نص القالب</label><textarea class="inp" id="tBody" style="min-height:170px" placeholder="اكتب الرسالة… استخدم {{الاسم}} مكان اسم العميل">' + esc(t.body) + "</textarea>" +
+        '<div class="hint">استخدم <b>{{الاسم}}</b> وهيتحوّل لاسم العميل وقت فتح العميل.</div></div>' +
+      '<button class="btn" id="saveTpl">حفظ القالب</button>' +
+      (isNew ? "" : '<div style="margin-top:14px"><button class="btn danger sm" id="delTpl" style="width:100%">حذف القالب</button></div>') +
+    "</div>");
+
+  $("#closeSheet").addEventListener("click", closeSheet);
+  $("#saveTpl").addEventListener("click", function () {
+    var title = $("#tTitle").value.trim(), body = $("#tBody").value.trim();
+    if (!title) { toast("اكتب اسم للقالب"); return; }
+    if (!body) { toast("اكتب نص القالب"); return; }
+    t.title = title; t.body = body;
+    if (isNew) { t.order = state.db.templates.length; state.db.templates.push(t); }
+    save(); closeSheet(); toast("اتحفظ");
+  });
+  var del = $("#delTpl");
+  if (del) del.addEventListener("click", function () {
+    if (!confirm("تحذف القالب ده؟")) return;
+    state.db.templates = state.db.templates.filter(function (x) { return x.id !== t.id; });
+    save(); closeSheet(); toast("اتحذف");
+  });
+}
+
+/* ---------------- الإرسال + سؤال «اتبعت؟» ---------------- */
+function getPending() {
+  try { return JSON.parse(sessionStorage.getItem(PENDING_KEY) || "null"); } catch (e) { return null; }
+}
+function setPending(cid) {
+  try { sessionStorage.setItem(PENDING_KEY, JSON.stringify({ cid: cid, at: Date.now() })); } catch (e) {}
+}
+function clearPending() {
+  try { sessionStorage.removeItem(PENDING_KEY); } catch (e) {}
+  $("#askBar").classList.add("hidden");
+}
+
+function doSend(c, text) {
+  var msg = (text || "").trim();
+  if (!msg) { toast("اكتب الرسالة الأول"); return; }
+  if (!c.phone) { toast("الرقم مش صالح"); return; }
+  setPending(c.id);
+  var url = waLink(c.phone, msg);
+  var win = null;
+  try { win = window.open(url, "_blank"); } catch (e) { win = null; }
+  if (!win) { location.href = url; }
+  showAskBar(c);
+}
+
+function showAskBar(c) {
+  var bar = $("#askBar");
+  $("#askTxt").innerHTML = "اتبعت الرسالة لـ <b>" + esc(c.name || formatPhone(c.phone)) + "</b>؟";
+  bar.classList.remove("hidden");
+  bar.setAttribute("data-cid", c.id);
+}
+
+function markSentFromAsk() {
+  var bar = $("#askBar");
+  var id = bar.getAttribute("data-cid");
+  var c = state.db.contacts.filter(function (x) { return x.id === id; })[0];
+  clearPending();
+  if (!c) return;
+  c.status = "sent";
+  c.lastSent = new Date().toISOString();
+  logSend(c.id);
+  save(); updateTopChip();
+  toast("اتعلّم: اتبعت ✓");
+  if (openId === c.id) {
+    var seg = $("#seg");
+    if (seg) $$("#seg button").forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-s") === "sent"); });
+    var hint = $("#phoneHint");
+    if (hint) hint.textContent = "آخر إرسال: النهاردة";
+  }
+}
+
+function restorePending() {
+  var p = getPending();
+  if (!p || Date.now() - p.at < 800) return;
+  var c = state.db.contacts.filter(function (x) { return x.id === p.cid; })[0];
+  if (c) showAskBar(c); else clearPending();
+}
+
+/* ---------------- التوجيه والعرض ---------------- */
+function renderCurrent() {
+  if (state.view === "list") renderList();
+  else if (state.view === "templates") renderTemplates();
+  else if (state.view === "import") renderImport();
+  else renderBackup();
+  $$("#tabs .tab").forEach(function (b) {
+    b.setAttribute("aria-current", b.getAttribute("data-view") === state.view ? "page" : "false");
+  });
+  updateTopChip();
+}
+function go(view) {
+  state.view = view;
+  $("#sheetRoot").innerHTML = ""; openId = null;
+  renderCurrent();
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- التشغيل ---------------- */
+function init() {
+  state.db = loadDB();
+  save();
+  renderCurrent();
+
+  $("#tabs").addEventListener("click", function (e) {
+    var b = e.target.closest(".tab");
+    if (b) go(b.getAttribute("data-view"));
+  });
+  $("#askYes").addEventListener("click", markSentFromAsk);
+  $("#askNo").addEventListener("click", function () { clearPending(); });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") restorePending();
+  });
+  window.addEventListener("focus", function () { restorePending(); });
+  window.addEventListener("pageshow", function () { restorePending(); });
+  setTimeout(restorePending, 1200);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").then(function (reg) {
+        window.__swReady = true;
+        console.log("[amt] service worker registered", reg.scope);
+      }).catch(function (err) {
+        window.__swReady = false;
+        console.log("[amt] service worker failed", String(err));
+      });
+    });
+  }
+}
+
+init();
+</script>
+</body>
+</html>
