@@ -1,14 +1,17 @@
 /* متتبع رسايل العملاء — service worker
    بيخزّن ملفات التطبيق بس (app shell) عشان يشتغل أوفلاين.
    أي طلب لموقع تاني (زي wa.me) بيمشي عادي من غير تدخل. */
-const CACHE = "amt-v1";
+const CACHE = "amt-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
-  "./icon-maskable-512.png"
+  "./icon-maskable-512.png",
+  "./cairo-arabic.woff2",
+  "./cairo-latin.woff2",
+  "./avatar.jpg"
 ];
 
 self.addEventListener("install", (e) => {
